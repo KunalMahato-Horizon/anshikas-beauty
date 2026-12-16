@@ -1,0 +1,82 @@
+
+@import "tailwindcss";
+
+/* =================================
+   ANSHIKA'S — DESIGN TOKENS
+================================= */
+
+:root {
+  /* Brand Colors */
+  --color-ivory: #F5EFE6;
+  --color-cream: #FAF8F4;
+  --color-white: #FFFFFF;
+  --color-black: #171412;
+  --color-gold: #B79569;
+  --color-rose: #8C655B;
+
+  /* Text Colors */
+  --color-heading: #211C18;
+  --color-body: #655D55;
+  --color-muted: #999087;
+
+  /* Surface Colors */
+  --background: var(--color-ivory);
+  --foreground: var(--color-heading);
+
+  /* Borders */
+  --border-light: #E7DED2;
+}
+
+/* =================================
+   TAILWIND THEME
+================================= */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-ivory: var(--color-ivory);
+  --color-cream: var(--color-cream);
+  --color-gold: var(--color-gold);
+  --color-rose: var(--color-rose);
+  --color-brand-black: var(--color-black);
+
+  --color-heading: var(--color-heading);
+  --color-body: var(--color-body);
+  --color-muted: var(--color-muted);
+
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-cormorant);
+}
+
+/* =================================
+   GLOBAL STYLES
+================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), sans-serif;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Selection */
+::selection {
+  background: var(--color-gold);
+  color: var(--color-white);
+}
+
+/* Images */
+img {
+  display: block;
+  max-width: 100%;
+}
