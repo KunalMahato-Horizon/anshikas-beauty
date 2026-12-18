@@ -1,8 +1,8 @@
-
 "use client";
 
 import { useEffect, useRef, useState } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
+import Logo from "./Logo";
 
 const navLinks = [
   { label: "Home", href: "#top" },
@@ -188,14 +188,18 @@ export default function Navbar() {
           <a
             href="#top"
             onClick={closeMenu}
-            className="flex min-w-0 flex-col"
+            aria-label="Anshika's Beauty Salon, back to top"
+            className="group flex min-w-0 items-center gap-2.5 sm:gap-3"
           >
-            <span className="font-display text-[clamp(20px,4vw,27px)] leading-none tracking-wide text-ivory">
-              ANSHIKA'S<span className="text-gold">.</span>
-            </span>
+            <Logo className="h-[50px] w-auto shrink-0 text-gold transition-transform duration-500 motion-safe:group-hover:-translate-y-0.5" />
 
-            <span className="mt-1.5 whitespace-nowrap text-[6px] uppercase tracking-[0.17em] text-ivory/45 sm:text-[7px] sm:tracking-[0.23em]">
-              Beauty · Makeover · Academy
+            <span className="flex min-w-0 flex-col">
+              <span className="font-display text-[clamp(22px,5.5vw,28px)] italic leading-none text-ivory">
+                Anshika's
+              </span>
+              <span className="mt-1.5 whitespace-nowrap text-[6px] uppercase tracking-[0.17em] text-ivory/50 sm:text-[7px] sm:tracking-[0.23em]">
+                Beauty · Makeover · Academy
+              </span>
             </span>
           </a>
 
