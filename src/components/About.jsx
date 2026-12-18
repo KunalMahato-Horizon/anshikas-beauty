@@ -1,12 +1,10 @@
-
 "use client";
 
-// Replace both images with Anshika's own photos before launch.
+const CL = "https://res.cloudinary.com/dla8tkflq";
+
 const images = {
-  makeup:
-    "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1100&q=85",
-  salon:
-    "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=600&q=85",
+  makeup: `${CL}/image/upload/v1797607843/Bride-8_svuxmw.jpg`,
+  salon: `${CL}/image/upload/v1797607844/Nails-1_t7zboc.jpg`,
 };
 
 const values = [
@@ -99,7 +97,7 @@ export default function About() {
 
               <img
                 src={images.makeup}
-                alt="Sample professional beauty and makeup photography"
+                alt="Bridal makeup portrait by Anshika"
                 width={900}
                 height={1125}
                 sizes="(max-width: 639px) 85vw, (max-width: 1023px) 70vw, 40vw"
@@ -127,12 +125,12 @@ export default function About() {
 
             </figure>
 
-            {/* Floating salon image */}
+            {/* Floating detail image */}
             <div className="absolute -bottom-9 -left-3 w-[35%] rounded-t-full border-4 border-[#F5EFE6] bg-white p-1 shadow-xl sm:-bottom-10 sm:-left-7 sm:w-[38%] sm:border-[5px] lg:-left-9 xl:-left-12">
 
               <img
                 src={images.salon}
-                alt="Sample beauty salon interior"
+                alt="Nail art detail by Anshika"
                 width={600}
                 height={750}
                 loading="lazy"

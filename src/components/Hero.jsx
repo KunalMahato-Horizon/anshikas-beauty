@@ -1,11 +1,62 @@
-
 "use client";
 
-const bridalImage =
-  "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=1000&q=80";
+import { useEffect, useState } from "react";
 
-const salonImage =
-  "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=80";
+const CL = "https://res.cloudinary.com/dla8tkflq";
+
+// All bridal / nail work — one is chosen at random per page load.
+const HERO_IMAGES = [
+  {
+    src: `${CL}/image/upload/v1797607844/Bride-1_aa4z2f.jpg`,
+    alt: "Bridal beauty portrait by Anshika",
+    category: "Bridal",
+  },
+  {
+    src: `${CL}/image/upload/v1797607845/Bride-2_znl0pp.jpg`,
+    alt: "Soft bridal makeup look by Anshika",
+    category: "Bridal",
+  },
+  {
+    src: `${CL}/image/upload/v1797607844/Bride-3_jtqpod.jpg`,
+    alt: "Classic bridal styling portrait by Anshika",
+    category: "Bridal",
+  },
+  {
+    src: `${CL}/image/upload/v1797607845/Bride-4_ljibs6.jpg`,
+    alt: "Close-up bridal makeup detail by Anshika",
+    category: "Bridal",
+  },
+  {
+    src: `${CL}/image/upload/v1797607845/Bride-5_eerb2u.jpg`,
+    alt: "Radiant bridal glow portrait by Anshika",
+    category: "Bridal",
+  },
+  {
+    src: `${CL}/image/upload/v1797607847/Bride-6_cbt3kl.jpg`,
+    alt: "Full bridal ceremony look by Anshika",
+    category: "Bridal",
+  },
+  {
+    src: `${CL}/image/upload/v1797607848/Bride-7_jx3k2r.jpg`,
+    alt: "Bridal radiance portrait by Anshika",
+    category: "Bridal",
+  },
+  {
+    src: `${CL}/image/upload/v1797607843/Bride-8_svuxmw.jpg`,
+    alt: "Bridal hair and makeup details by Anshika",
+    category: "Bridal",
+  },
+  {
+    src: `${CL}/image/upload/v1797607843/Bride-9_efe65j.jpg`,
+    alt: "Bridal portrait with intricate details by Anshika",
+    category: "Bridal",
+  },
+  {
+    src: `${CL}/image/upload/v1797607844/Nails-1_t7zboc.jpg`,
+    alt: "Nail art detail photograph by Anshika",
+    category: "Nails",
+  },
+];
 
 const MARQUEE_ITEMS = [
   "Bridal Makeup",
@@ -97,6 +148,25 @@ const focusRing =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-[#171412]";
 
 export default function Hero() {
+  // null until mounted → avoids SSR/CSR hydration mismatch.
+  // Once picked, the choice stays fixed until the page is reloaded.
+  const [picks, setPicks] = useState(null);
+
+  useEffect(() => {
+    const total = HERO_IMAGES.length;
+
+    const main = Math.floor(Math.random() * total);
+
+    // Pick a second, different image for the small floating card.
+    let small = Math.floor(Math.random() * (total - 1));
+    if (small >= main) small += 1;
+
+    setPicks({ main, small });
+  }, []);
+
+  const mainImage = picks ? HERO_IMAGES[picks.main] : null;
+  const smallImage = picks ? HERO_IMAGES[picks.small] : null;
+
   return (
     <section
       id="top"
@@ -194,22 +264,25 @@ export default function Hero() {
 
             <div className="relative mx-auto w-full max-w-[340px] pb-12 sm:max-w-[400px] sm:pb-14 lg:max-w-[360px] xl:max-w-[420px]">
 
-              {/* Main arch image */}
+              {/* Main arch image — random per page load, then fixed */}
               <figure
                 className="ah-reveal relative aspect-[4/5] overflow-hidden rounded-t-[110px] bg-[#2a221c] sm:aspect-[3/4] sm:rounded-t-[200px] lg:rounded-t-[180px] xl:rounded-t-[220px]"
                 style={{ "--d": "300ms" }}
               >
 
-                <img
-                  src={bridalImage}
-                  alt="Temporary sample beauty editorial portrait"
-                  width={900}
-                  height={1200}
-                  sizes="(max-width: 639px) 100vw, (max-width: 1023px) 80vw, 42vw"
-                  fetchPriority="high"
-                  decoding="async"
-                  className="ah-zoom h-full w-full object-cover object-center"
-                />
+                {mainImage && (
+                  <img
+                    key={mainImage.src}
+                    src={mainImage.src}
+                    alt={mainImage.alt}
+                    width={900}
+                    height={1200}
+                    sizes="(max-width: 639px) 100vw, (max-width: 1023px) 80vw, 42vw"
+                    fetchPriority="high"
+                    decoding="async"
+                    className="ah-zoom h-full w-full object-cover object-[50%_28%]"
+                  />
+                )}
 
                 <div
                   aria-hidden="true"
@@ -230,9 +303,9 @@ export default function Hero() {
 
               </figure>
 
-              {/* Rotating seal */}
+              {/* Rotating seal — 50% size */}
               <div
-                className="ah-reveal absolute bottom-9 left-[-5px] grid h-[68px] w-[68px] place-items-center rounded-full bg-gold text-[#171412] shadow-2xl sm:bottom-10 sm:-left-8 sm:h-28 sm:w-28 lg:-left-7 xl:-left-10"
+                className="ah-reveal absolute bottom-5 left-[-2px] grid h-[34px] w-[34px] place-items-center rounded-full bg-gold text-[#171412] shadow-2xl sm:bottom-5 sm:-left-4 sm:h-14 sm:w-14 lg:-left-3 xl:-left-5"
                 style={{ "--d": "500ms" }}
               >
 
@@ -260,13 +333,13 @@ export default function Hero() {
 
                 </svg>
 
-                <span className="font-display text-lg italic sm:text-2xl">
+                <span className="font-display text-[9px] italic sm:text-xs">
                   A.
                 </span>
 
               </div>
 
-              {/* Floating salon card */}
+              {/* Floating detail card — a second random image, in black & white */}
               <div
                 className="ah-reveal absolute bottom-0 right-1 sm:right-0"
                 style={{ "--d": "560ms" }}
@@ -274,25 +347,28 @@ export default function Hero() {
 
                 <figure className="ah-float w-[92px] border border-ivory/15 bg-[#2a221c] p-1.5 shadow-2xl sm:w-40">
 
-                  <img
-                    src={salonImage}
-                    alt="Temporary sample beauty salon interior"
-                    width={800}
-                    height={640}
-                    sizes="(max-width: 639px) 92px, 160px"
-                    loading="lazy"
-                    decoding="async"
-                    className="aspect-[5/4] w-full object-cover"
-                  />
+                  {smallImage && (
+                    <img
+                      key={smallImage.src}
+                      src={smallImage.src}
+                      alt={smallImage.alt}
+                      width={800}
+                      height={640}
+                      sizes="(max-width: 639px) 92px, 160px"
+                      loading="lazy"
+                      decoding="async"
+                      className="aspect-[5/4] w-full object-cover object-[50%_30%] grayscale contrast-[1.05]"
+                    />
+                  )}
 
                   <figcaption className="px-1 pb-1 pt-2">
 
                     <p className="font-display text-[13px] italic leading-tight text-ivory sm:text-base">
-                      Your beauty space.
+                      A closer look.
                     </p>
 
                     <p className="mt-1 text-[6px] uppercase tracking-[0.12em] text-ivory/45 sm:text-[7px] sm:tracking-[0.22em]">
-                      Comfort · Confidence
+                      {smallImage ? `${smallImage.category} · Detail` : "\u00A0"}
                     </p>
 
                   </figcaption>

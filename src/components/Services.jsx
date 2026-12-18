@@ -1,9 +1,10 @@
-
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, X } from "lucide-react";
 
-// Replace these sample images with Anshika's own photos.
+const CL = "https://res.cloudinary.com/dla8tkflq";
+
 const services = [
   {
     number: "01",
@@ -11,9 +12,18 @@ const services = [
     subtitle: "Makeup artistry",
     description:
       "Celebrate your special moments with beautiful, thoughtfully created looks.",
-    image:
-      "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=1200&q=85",
-    imageAlt: "Sample professional makeup editorial portrait",
+    image: `${CL}/image/upload/v1797607844/Bride-1_aa4z2f.jpg`,
+    imageAlt: "Bridal makeup portrait by Anshika",
+    groups: [
+      {
+        heading: "Makeup",
+        items: [
+          ["HD Makeup", "₹8,000"],
+          ["HD Waterproof", "₹10,000"],
+          ["Airbrush", "₹12,000"],
+        ],
+      },
+    ],
   },
   {
     number: "02",
@@ -21,9 +31,37 @@ const services = [
     subtitle: "Style & care",
     description:
       "From elegant styling to everyday hair transformations.",
-    image:
-      "https://images.unsplash.com/photo-1560869713-7d0a29430803?auto=format&fit=crop&w=1000&q=85",
-    imageAlt: "Sample professional hair styling",
+    image: `${CL}/image/upload/v1797607844/Bride-3_jtqpod.jpg`,
+    imageAlt: "Hair styling by Anshika",
+    groups: [
+      {
+        heading: "Hair Cutting",
+        items: [
+          ["Straight Cut", "₹40"],
+          ["Front Cut", "₹60"],
+          ["U Cut", "₹80"],
+          ["V Cut", "₹180"],
+          ["Layer Cut", "₹210"],
+          ["Step Cut", "₹350"],
+          ["Layer With Step", "₹350"],
+          ["Signature Cut", "₹350"],
+          ["Graduate Cut", "₹350"],
+          ["Butterfly Cut", "₹400"],
+        ],
+      },
+      {
+        heading: "Hair Treatment",
+        items: [
+          ["One Strips Highlighter", "₹210"],
+          ["Hair Spa (according to length)", "₹800"],
+          ["Dandruff Treatment", "₹1,200"],
+          ["Hair Fall Treatment", "₹1,500"],
+          ["Half Hair Colour", "₹2,000"],
+          ["Global Hair Highlight Colour", "₹2,500"],
+          ["Permanent Hair Straightening", "₹5,000"],
+        ],
+      },
+    ],
   },
   {
     number: "03",
@@ -31,31 +69,109 @@ const services = [
     subtitle: "Skincare & glow",
     description:
       "Discover beauty treatments designed around your skincare needs.",
-    image:
-      "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=700&q=85",
-    imageAlt: "Sample skincare and facial treatment",
+    image: `${CL}/video/upload/v1797607892/Hydra_Facial_ijzwso.jpg`,
+    imageAlt: "Hydra facial treatment by Anshika",
+    groups: [
+      {
+        heading: "Cleanup",
+        items: [
+          ["Fruit Cleanup", "₹200"],
+          ["Papaya Cleanup", "₹200"],
+          ["Gold Cleanup", "₹350"],
+          ["Lotus Professional Cleanup", "₹500"],
+        ],
+      },
+      {
+        heading: "Facial",
+        items: [
+          ["Fruit Facial", "₹300"],
+          ["Papaya Facial", "₹350"],
+          ["VLCC Pearl", "₹400"],
+          ["VLCC Gold", "₹450"],
+          ["VLCC Diamond", "₹450"],
+          ["Nature's Pearl", "₹700"],
+          ["Nature's Gold", "₹850"],
+          ["Lotus Diamond Facial", "₹1,200"],
+          ["Lotus Professional Facial", "₹1,500"],
+          ["O3+ Professional Facial", "₹1,500"],
+          ["Hydra Facial", "₹1,500 onwards"],
+          ["Wrinkles Treatment", "₹2,000"],
+          ["Pimple Treatment", "₹2,000"],
+          ["Anti-ageing Treatment", "₹2,000"],
+        ],
+      },
+      {
+        heading: "Bleach & D-Tan",
+        items: [
+          ["Herbal Bleach", "₹150"],
+          ["Gold / Diamond Bleach", "₹200"],
+          ["Lotus Professional Bleach", "₹200"],
+          ["Nature's Bleach", "₹250"],
+          ["Cheryl's Anti-Ageing Bleach", "₹400"],
+          ["D-Tan — VLCC Wellness", "₹200"],
+          ["D-Tan — Raaga", "₹300"],
+          ["D-Tan — O3+", "₹350"],
+        ],
+      },
+    ],
   },
   {
     number: "04",
-    title: "Nail Art",
-    subtitle: "The finer details",
+    title: "Body Essentials",
+    subtitle: "Threading · Waxing · Nails",
     description:
-      "Add a personal touch with beautiful nail styling and creativity.",
-    image:
-      "https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=700&q=85",
-    imageAlt: "Sample nail art and manicure",
+      "The finer details — threading, waxing and nail care to complete your look.",
+    image: `${CL}/image/upload/v1797607844/Nails-1_t7zboc.jpg`,
+    imageAlt: "Nail art and body care by Anshika",
+    groups: [
+      {
+        heading: "Threading",
+        items: [
+          ["Upper Lips", "₹10"],
+          ["Eyebrow", "₹30"],
+          ["Eyebrow + Forehead", "₹40"],
+        ],
+      },
+      {
+        heading: "Waxing",
+        columns: ["Area", "Regular", "Rica"],
+        items: [
+          ["Upper Lips", "₹30", "—"],
+          ["Forehead", "₹50", "—"],
+          ["Under Arms", "₹80", "—"],
+          ["Half Hand", "₹150", "—"],
+          ["Full Face", "₹200", "—"],
+          ["Full Hand", "₹250", "₹550"],
+          ["Half Leg", "₹200", "₹600"],
+          ["Full Leg", "₹450", "—"],
+        ],
+      },
+      {
+        heading: "Manicure, Pedicure & Body Polishing",
+        items: [
+          ["Manicure", "₹500"],
+          ["Pedicure", "₹600"],
+          ["Full Body Polishing", "₹2,500"],
+        ],
+      },
+    ],
   },
 ];
 
 const focusRing =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B79569] focus-visible:ring-offset-2 focus-visible:ring-offset-[#171412]";
 
-function ServiceCard({ service }) {
+/* ------------------------------------------------------------------ */
+/*  Card                                                               */
+/* ------------------------------------------------------------------ */
+
+function ServiceCard({ service, onOpen }) {
   return (
-    <a
-      href="#contact"
-      aria-label={`Enquire about ${service.title}`}
-      className={`group flex h-full min-w-0 flex-col rounded-b-lg rounded-t-full border border-[#B79569]/30 p-2 transition-colors duration-500 hover:border-[#B79569] ${focusRing}`}
+    <button
+      type="button"
+      onClick={() => onOpen(service)}
+      aria-label={`View price list for ${service.title}`}
+      className={`group flex h-full w-full min-w-0 flex-col rounded-b-lg rounded-t-full border border-[#B79569]/30 p-2 transition-colors duration-500 hover:border-[#B79569] ${focusRing}`}
     >
 
       {/* Image */}
@@ -99,11 +215,11 @@ function ServiceCard({ service }) {
           {service.description}
         </p>
 
-        {/* Enquiry link */}
+        {/* Price list link */}
         <div className="mt-auto pt-5">
 
           <span className="flex min-h-11 items-center justify-center gap-2 rounded-b-md rounded-t-[22px] border border-[#B79569]/60 px-2 text-[9px] uppercase tracking-[0.14em] transition-colors duration-300 group-hover:bg-[#B79569] group-hover:text-[#171412] sm:text-[10px] sm:tracking-[0.18em]">
-            Enquire Now
+            View Prices
 
             <ArrowUpRight
               size={14}
@@ -116,11 +232,101 @@ function ServiceCard({ service }) {
 
       </div>
 
-    </a>
+    </button>
   );
 }
 
+/* ------------------------------------------------------------------ */
+/*  Price group (inside the popup)                                     */
+/* ------------------------------------------------------------------ */
+
+function PriceGroup({ group }) {
+  const hasColumns = Array.isArray(group.columns) && group.columns.length === 3;
+
+  return (
+    <div className="mt-6 first:mt-5">
+
+      <p className="border-b border-[#B79569]/40 pb-2 text-[9px] uppercase tracking-[0.22em] text-[#B79569]">
+        {group.heading}
+      </p>
+
+      <ul className="mt-1">
+
+        {hasColumns && (
+          <li className="flex items-center justify-between gap-3 border-b border-white/5 py-1.5 text-[8px] uppercase tracking-[0.15em] text-white/40">
+
+            <span>{group.columns[0]}</span>
+
+            <span className="flex shrink-0 gap-4">
+              <span className="w-14 text-right">{group.columns[1]}</span>
+              <span className="w-14 text-right">{group.columns[2]}</span>
+            </span>
+
+          </li>
+        )}
+
+        {group.items.map((row) => (
+          <li
+            key={row[0]}
+            className="flex items-center justify-between gap-3 border-b border-white/5 py-2 text-[13px] sm:text-sm"
+          >
+
+            <span className="min-w-0 text-white/75">
+              {row[0]}
+            </span>
+
+            {hasColumns ? (
+              <span className="flex shrink-0 gap-4 tabular-nums text-[#B79569]">
+                <span className="w-14 text-right">{row[1]}</span>
+                <span className="w-14 text-right">{row[2]}</span>
+              </span>
+            ) : (
+              <span className="shrink-0 tabular-nums text-[#B79569]">
+                {row[1]}
+              </span>
+            )}
+
+          </li>
+        ))}
+
+      </ul>
+
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Section                                                            */
+/* ------------------------------------------------------------------ */
+
 export default function Services() {
+  const [active, setActive] = useState(null);
+  const dialogRef = useRef(null);
+
+  const open = active !== null;
+
+  // Open native dialog and lock background scrolling.
+  useEffect(() => {
+    if (!open) return;
+
+    const dialog = dialogRef.current;
+    const previousOverflow = document.body.style.overflow;
+
+    if (dialog && !dialog.open) {
+      dialog.showModal();
+    }
+
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [open]);
+
+  const close = () => {
+    dialogRef.current?.close();
+  };
+
   return (
     <section
       id="services"
@@ -187,7 +393,7 @@ export default function Services() {
               key={service.number}
               className="w-[78%] max-w-[300px] shrink-0 snap-start sm:w-[65%] md:w-auto md:max-w-none xl:even:translate-y-12"
             >
-              <ServiceCard service={service} />
+              <ServiceCard service={service} onOpen={setActive} />
             </li>
           ))}
 
@@ -225,6 +431,78 @@ export default function Services() {
         </div>
 
       </div>
+
+      {/* Price list dialog */}
+      {active && (
+        <dialog
+          ref={dialogRef}
+          aria-label={`${active.title} price list`}
+          onClose={() => setActive(null)}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) close();
+          }}
+          className="m-auto max-h-[92dvh] w-[calc(100vw-2rem)] max-w-[540px] overflow-y-auto rounded-xl border border-[#B79569]/30 bg-[#1D1916] p-5 text-[#F5EFE6] shadow-2xl backdrop:bg-[#100E0C]/90 backdrop:backdrop-blur-md sm:p-8"
+        >
+
+          <div className="relative">
+
+            {/* Close */}
+            <button
+              type="button"
+              onClick={close}
+              aria-label="Close price list"
+              className="absolute -right-1 -top-1 grid h-10 w-10 place-items-center rounded-full bg-white/5 text-white/70 transition-colors hover:bg-[#B79569] hover:text-[#171412] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B79569]"
+            >
+              <X size={18} aria-hidden="true" />
+            </button>
+
+            {/* Header */}
+            <p className="text-[9px] uppercase tracking-[0.25em] text-[#B79569]">
+              {active.number} · Price List
+            </p>
+
+            <h3 className="mt-2 pr-10 font-display text-3xl italic leading-tight sm:text-4xl">
+              {active.title}
+            </h3>
+
+            <p className="mt-1.5 text-[11px] uppercase tracking-[0.16em] text-white/45 sm:text-xs">
+              {active.subtitle}
+            </p>
+
+            {/* Price groups */}
+            {active.groups.map((group) => (
+              <PriceGroup key={group.heading} group={group} />
+            ))}
+
+            {/* Footer CTA */}
+            <div className="mt-8 flex flex-col-reverse items-stretch gap-3 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
+
+              <p className="text-[10px] leading-5 text-white/45 sm:max-w-[55%]">
+                Prices may vary with hair length, product choice and service.
+              </p>
+
+              <a
+                href="#contact"
+                onClick={close}
+                className={`group inline-flex min-h-12 items-center justify-center gap-3 rounded-b-md rounded-t-[24px] bg-[#B79569] px-6 text-[10px] uppercase tracking-[0.17em] text-[#171412] transition-colors hover:bg-[#C9A97E] ${focusRing}`}
+              >
+                Enquire Now
+
+                <ArrowUpRight
+                  size={15}
+                  aria-hidden="true"
+                  className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
+                />
+
+              </a>
+
+            </div>
+
+          </div>
+
+        </dialog>
+      )}
+
     </section>
   );
 }

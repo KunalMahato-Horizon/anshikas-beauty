@@ -1,4 +1,3 @@
-
 import {
   ArrowUp,
   ArrowUpRight,
@@ -8,6 +7,8 @@ import {
 } from "lucide-react";
 
 import { FaInstagram, FaFacebookF } from "react-icons/fa";
+
+const CL = "https://res.cloudinary.com/dla8tkflq";
 
 // Development details — update social links when provided.
 const CONTACT = {
@@ -95,11 +96,11 @@ export default function Footer() {
           <div className="relative min-h-[300px] overflow-hidden bg-[#5B4439] md:min-h-[450px]">
 
             <img
-              src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=1200&q=85"
-              alt="Sample luxury beauty editorial portrait"
+              src={`${CL}/image/upload/v1797607848/Bride-7_jx3k2r.jpg`}
+              alt="Bridal beauty editorial portrait by Anshika"
               loading="lazy"
               decoding="async"
-              className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-1000 hover:scale-105"
+              className="absolute inset-0 h-full w-full object-cover object-[50%_25%] transition-transform duration-1000 hover:scale-105"
             />
 
             <div className="absolute inset-0 bg-gradient-to-t from-[#171412]/70 via-transparent to-[#171412]/10" />
